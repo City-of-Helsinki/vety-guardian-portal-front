@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AuthIdentityCreateData, AuthIdentityCreateErrors, AuthIdentityCreateResponses, GdprApiV1ProfilesDestroyData, GdprApiV1ProfilesDestroyResponses, GdprApiV1ProfilesRetrieveData, GdprApiV1ProfilesRetrieveResponses, PreschoolApplicationFormForDependantCreateData, PreschoolApplicationFormForDependantCreateErrors, PreschoolApplicationFormForDependantCreateResponses, PreschoolApplicationFormPdfRetrieveData, PreschoolApplicationFormPdfRetrieveErrors, PreschoolApplicationFormPdfRetrieveResponses, PreschoolApplicationFormRetrieveData, PreschoolApplicationFormRetrieveResponses, PreschoolApplicationFormUpdateData, PreschoolApplicationFormUpdateResponses, SchemaRetrieveData, SchemaRetrieveResponses, VtjDependantsRetrieveData, VtjDependantsRetrieveErrors, VtjDependantsRetrieveResponses, VtjIsProtectedFamilyRetrieveData, VtjIsProtectedFamilyRetrieveErrors, VtjIsProtectedFamilyRetrieveResponses } from './types.gen';
+import type { AuthIdentityCreateData, AuthIdentityCreateErrors, AuthIdentityCreateResponses, ConfigRetrieveData, ConfigRetrieveResponses, GdprApiV1ProfilesDestroyData, GdprApiV1ProfilesDestroyResponses, GdprApiV1ProfilesRetrieveData, GdprApiV1ProfilesRetrieveResponses, PreschoolApplicationFormForDependantCreateData, PreschoolApplicationFormForDependantCreateErrors, PreschoolApplicationFormForDependantCreateResponses, PreschoolApplicationFormPdfRetrieveData, PreschoolApplicationFormPdfRetrieveErrors, PreschoolApplicationFormPdfRetrieveResponses, PreschoolApplicationFormRetrieveData, PreschoolApplicationFormRetrieveResponses, PreschoolApplicationFormUpdateData, PreschoolApplicationFormUpdateResponses, SchemaRetrieveData, SchemaRetrieveResponses, VtjDependantsRetrieveData, VtjDependantsRetrieveErrors, VtjDependantsRetrieveResponses, VtjIsProtectedFamilyRetrieveData, VtjIsProtectedFamilyRetrieveErrors, VtjIsProtectedFamilyRetrieveResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -32,6 +32,17 @@ export const authIdentityCreate = <ThrowOnError extends boolean = false>(options
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * GET /config/
+ *
+ * Portal-wide settings the front end needs, e.g. the earliest selectable taydentava_varhaiskasvatus_aloitus.
+ */
+export const configRetrieve = <ThrowOnError extends boolean = false>(options?: Options<ConfigRetrieveData, ThrowOnError>) => (options?.client ?? client).get<ConfigRetrieveResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/config/',
+    ...options
 });
 
 /**

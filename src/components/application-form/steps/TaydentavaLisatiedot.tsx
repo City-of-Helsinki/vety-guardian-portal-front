@@ -1,5 +1,6 @@
 import { SelectionGroup, RadioButton, DateInput, Fieldset } from 'hds-react';
 import type { ChangeEvent } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { ApplicationFormStep } from '../ApplicationFormStep';
 import { SelectionGroupItem } from '../SelectionGroupItem';
@@ -7,6 +8,7 @@ import type { FormValues } from '../../../types';
 import {
   DISPLAY_DATE_FORMAT,
   dateToIso,
+  isoToDate,
   isoToDisplay,
   isValidDate,
 } from '../../../utils/date';
@@ -14,6 +16,7 @@ import styles from '../ApplicationForm.module.css';
 import { useTranslation } from 'react-i18next';
 import { MarkdownContent } from '../../markdown-content';
 import { toLanguage } from '../../../i18n/i18n';
+import { configRetrieveOptions } from '../../../api/generated/@tanstack/react-query.gen';
 
 export const TaydentavaLisatiedot = () => {
   const { control, watch, setValue } = useFormContext<FormValues>();
@@ -23,6 +26,13 @@ export const TaydentavaLisatiedot = () => {
     control,
     name: 'taydentavaVarhaiskasvatus',
   });
+
+  // Earliest selectable start date, set in the back end's portal config. No limit when empty.
+  const { data: portalConfig } = useQuery(configRetrieveOptions());
+  const aloitusMinIso = portalConfig?.taydentavaVarhaiskasvatusAloitusMin;
+  const aloitusMin = isoToDate(aloitusMinIso);
+  const today = new Date();
+  const initialMonth = aloitusMin && aloitusMin > today ? aloitusMin : today;
 
   // The palvelunTarve options in the next step depend on hoidonTarve, so clear
   // the previous selection when hoidonTarve changes.
@@ -58,6 +68,11 @@ export const TaydentavaLisatiedot = () => {
           disabled={!watch('taydentavaVarhaiskasvatus')}
           rules={{
             required: taydentavaVarhaiskasvatus ? t('errors.required') : false,
+            validate: (value) =>
+              !value ||
+              !aloitusMinIso ||
+              value >= aloitusMinIso ||
+              t('errors.minDate', { date: isoToDisplay(aloitusMinIso) }),
           }}
           render={({ field, fieldState }) => (
             <DateInput
@@ -65,7 +80,8 @@ export const TaydentavaLisatiedot = () => {
               data-testid="date-extended-care-start"
               required={!!taydentavaVarhaiskasvatus}
               label={t('taydentavaLisatiedot.aloitusPvmTitle')}
-              initialMonth={new Date()}
+              initialMonth={initialMonth}
+              minDate={aloitusMin}
               dateFormat={DISPLAY_DATE_FORMAT}
               language={toLanguage(i18n.resolvedLanguage)}
               value={isoToDisplay(field.value)}

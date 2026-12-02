@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { authIdentityCreate, gdprApiV1ProfilesDestroy, gdprApiV1ProfilesRetrieve, type Options, preschoolApplicationFormForDependantCreate, preschoolApplicationFormPdfRetrieve, preschoolApplicationFormRetrieve, preschoolApplicationFormUpdate, schemaRetrieve, vtjDependantsRetrieve, vtjIsProtectedFamilyRetrieve } from '../sdk.gen';
-import type { AuthIdentityCreateData, AuthIdentityCreateError, AuthIdentityCreateResponse, GdprApiV1ProfilesDestroyData, GdprApiV1ProfilesDestroyResponse, GdprApiV1ProfilesRetrieveData, PreschoolApplicationFormForDependantCreateData, PreschoolApplicationFormForDependantCreateError, PreschoolApplicationFormForDependantCreateResponse, PreschoolApplicationFormPdfRetrieveData, PreschoolApplicationFormPdfRetrieveError, PreschoolApplicationFormPdfRetrieveResponse, PreschoolApplicationFormRetrieveData, PreschoolApplicationFormRetrieveResponse, PreschoolApplicationFormUpdateData, PreschoolApplicationFormUpdateResponse, SchemaRetrieveData, SchemaRetrieveResponse, VtjDependantsRetrieveData, VtjDependantsRetrieveError, VtjDependantsRetrieveResponse, VtjIsProtectedFamilyRetrieveData, VtjIsProtectedFamilyRetrieveError, VtjIsProtectedFamilyRetrieveResponse } from '../types.gen';
+import { authIdentityCreate, configRetrieve, gdprApiV1ProfilesDestroy, gdprApiV1ProfilesRetrieve, type Options, preschoolApplicationFormForDependantCreate, preschoolApplicationFormPdfRetrieve, preschoolApplicationFormRetrieve, preschoolApplicationFormUpdate, schemaRetrieve, vtjDependantsRetrieve, vtjIsProtectedFamilyRetrieve } from '../sdk.gen';
+import type { AuthIdentityCreateData, AuthIdentityCreateError, AuthIdentityCreateResponse, ConfigRetrieveData, ConfigRetrieveResponse, GdprApiV1ProfilesDestroyData, GdprApiV1ProfilesDestroyResponse, GdprApiV1ProfilesRetrieveData, PreschoolApplicationFormForDependantCreateData, PreschoolApplicationFormForDependantCreateError, PreschoolApplicationFormForDependantCreateResponse, PreschoolApplicationFormPdfRetrieveData, PreschoolApplicationFormPdfRetrieveError, PreschoolApplicationFormPdfRetrieveResponse, PreschoolApplicationFormRetrieveData, PreschoolApplicationFormRetrieveResponse, PreschoolApplicationFormUpdateData, PreschoolApplicationFormUpdateResponse, SchemaRetrieveData, SchemaRetrieveResponse, VtjDependantsRetrieveData, VtjDependantsRetrieveError, VtjDependantsRetrieveResponse, VtjIsProtectedFamilyRetrieveData, VtjIsProtectedFamilyRetrieveError, VtjIsProtectedFamilyRetrieveResponse } from '../types.gen';
 
 /**
  * POST /auth/identity/
@@ -16,31 +16,6 @@ export const authIdentityCreateMutation = (options?: Partial<Options<AuthIdentit
     const mutationOptions: UseMutationOptions<AuthIdentityCreateResponse, AuthIdentityCreateError, Options<AuthIdentityCreateData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await authIdentityCreate({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Delete all data related to the given profile.
- *
- * Deletes all data related to the given profile id, or just checks if the data
- * can be deleted, depending on the `dry_run` parameter. Raises DeletionNotAllowed
- * if the item
- *
- * Dry run delete is expected to always give the same end result as the proper
- * delete i.e. if dry run indicated deleting is OK, the proper delete should be OK
- * too.
- */
-export const gdprApiV1ProfilesDestroyMutation = (options?: Partial<Options<GdprApiV1ProfilesDestroyData>>): UseMutationOptions<GdprApiV1ProfilesDestroyResponse, DefaultError, Options<GdprApiV1ProfilesDestroyData>> => {
-    const mutationOptions: UseMutationOptions<GdprApiV1ProfilesDestroyResponse, DefaultError, Options<GdprApiV1ProfilesDestroyData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await gdprApiV1ProfilesDestroy({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -82,6 +57,51 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
         params.query = options.query;
     }
     return [params];
+};
+
+export const configRetrieveQueryKey = (options?: Options<ConfigRetrieveData>) => createQueryKey('configRetrieve', options);
+
+/**
+ * GET /config/
+ *
+ * Portal-wide settings the front end needs, e.g. the earliest selectable taydentava_varhaiskasvatus_aloitus.
+ */
+export const configRetrieveOptions = (options?: Options<ConfigRetrieveData>) => queryOptions<ConfigRetrieveResponse, DefaultError, ConfigRetrieveResponse, ReturnType<typeof configRetrieveQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await configRetrieve({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: configRetrieveQueryKey(options)
+});
+
+/**
+ * Delete all data related to the given profile.
+ *
+ * Deletes all data related to the given profile id, or just checks if the data
+ * can be deleted, depending on the `dry_run` parameter. Raises DeletionNotAllowed
+ * if the item
+ *
+ * Dry run delete is expected to always give the same end result as the proper
+ * delete i.e. if dry run indicated deleting is OK, the proper delete should be OK
+ * too.
+ */
+export const gdprApiV1ProfilesDestroyMutation = (options?: Partial<Options<GdprApiV1ProfilesDestroyData>>): UseMutationOptions<GdprApiV1ProfilesDestroyResponse, DefaultError, Options<GdprApiV1ProfilesDestroyData>> => {
+    const mutationOptions: UseMutationOptions<GdprApiV1ProfilesDestroyResponse, DefaultError, Options<GdprApiV1ProfilesDestroyData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await gdprApiV1ProfilesDestroy({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
 };
 
 export const gdprApiV1ProfilesRetrieveQueryKey = (options: Options<GdprApiV1ProfilesRetrieveData>) => createQueryKey('gdprApiV1ProfilesRetrieve', options);

@@ -124,6 +124,15 @@ export type NullEnum = never;
  */
 export type PalvelunTarveEnum = 'esiopetus_4h' | 'esiopetus_4h_1h_vaka' | 'esiopetus_4h_1_3h_vaka' | 'esiopetus_4h_3_4h_vaka' | 'esiopetus_4h_4_6h_vaka' | 'esiopetus_4h_61_100h_vuoroh' | 'esiopetus_4h_101_160h_vuoroh' | 'esiopetus_4h_160h_vuoroh';
 
+export type PortalConfig = {
+    /**
+     * Täydentävän varhaiskasvatuksen aloituspäivä aikaisintaan
+     *
+     * Earliest selectable taydentava_varhaiskasvatus_aloitus. No limit when empty.
+     */
+    taydentavaVarhaiskasvatusAloitusMin?: string | null;
+};
+
 /**
  * Serializer for PreschoolApplication.
  *
@@ -354,6 +363,19 @@ export type AuthIdentityCreateResponses = {
 };
 
 export type AuthIdentityCreateResponse = AuthIdentityCreateResponses[keyof AuthIdentityCreateResponses];
+
+export type ConfigRetrieveData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/config/';
+};
+
+export type ConfigRetrieveResponses = {
+    200: PortalConfig;
+};
+
+export type ConfigRetrieveResponse = ConfigRetrieveResponses[keyof ConfigRetrieveResponses];
 
 export type GdprApiV1ProfilesDestroyData = {
     body?: never;
