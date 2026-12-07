@@ -18,6 +18,8 @@ import { Outlet } from 'react-router';
 import { toLanguage } from './i18n/i18n';
 
 const TERMS_OF_SERVICE_URL = '/Tietoa palvelusta ja käyttöehdot.pdf';
+const ACCESSIBILITY_STATEMENT_URL =
+  '/Esiopetukseen_ilmoittautuminen_saavutettavuusseloste.pdf';
 const DEFAULT_PRIVACY_POLICY_URL =
   'https://stplattaprod.blob.core.windows.net/strategiatalousprod/varhaiskasvatuksen_esiopetuksen_ja_leikkipuistotoiminnan_asiakkuuden_tietosuojaseloste_0.pdf';
 
@@ -157,6 +159,15 @@ function App() {
             openInExternalDomainAriaLabel={t(
               'footer.opensInExternalDomain',
               'Siirtyy toiseen sivustoon.',
+            )}
+          />
+          <Footer.Link
+            href={ACCESSIBILITY_STATEMENT_URL}
+            label={t('footer.accessibilityStatement', 'Saavutettavuusseloste')}
+            openInNewTab
+            openInNewTabAriaLabel={t(
+              'footer.opensInNewTab',
+              'Avautuu uudessa välilehdessä.',
             )}
           />
         </Footer.Base>
