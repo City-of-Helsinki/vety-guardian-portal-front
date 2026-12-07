@@ -57,7 +57,7 @@ extends:
     ## Production definitions
     ## Production is using staging image
     configMap: # pod environment variables
-      VITE_API_BASE_URL: "https://vety-esiope-prod.dev-se.hel.ninja"
+      VITE_API_BASE_URL: "https://vety-esiope-back.prod-se.hel.ninja"
       VITE_LOCIZE_PROJECT_ID: "8d851889-2950-437b-80e8-b4ef26317ff9"
       VITE_OIDC_AUTHORITY: "https://tunnistus.hel.fi/auth/realms/helsinki-tunnistus"
       VITE_OIDC_CLIENT_ID: "vety-ui"
