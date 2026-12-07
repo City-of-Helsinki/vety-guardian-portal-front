@@ -7,6 +7,7 @@ import {
   IconUser,
   Logo,
   logoFi,
+  LogoSize,
   logoSv,
   SessionEndedHandler,
   useAuthenticatedUser,
@@ -132,6 +133,7 @@ function App() {
             <Logo
               src={language === 'sv' ? logoSv : logoFi}
               alt={t('header.logoAlt', 'Helsingin kaupunki')}
+              size={LogoSize.Medium}
             />
           }
         >
@@ -141,34 +143,20 @@ function App() {
               'footer.termsOfService',
               'Tietoa palvelusta ja käyttöehdot',
             )}
-            openInNewTab
-            openInNewTabAriaLabel={t(
-              'footer.opensInNewTab',
-              'Avautuu uudessa välilehdessä.',
-            )}
+            target="_blank"
+            rel="noopener noreferrer"
           />
           <Footer.Link
             href={t('footer.privacyPolicyUrl', DEFAULT_PRIVACY_POLICY_URL)}
             label={t('footer.privacyPolicy', 'Tietosuojaseloste')}
-            external
-            openInNewTab
-            openInNewTabAriaLabel={t(
-              'footer.opensInNewTab',
-              'Avautuu uudessa välilehdessä.',
-            )}
-            openInExternalDomainAriaLabel={t(
-              'footer.opensInExternalDomain',
-              'Siirtyy toiseen sivustoon.',
-            )}
+            target="_blank"
+            rel="noopener noreferrer"
           />
           <Footer.Link
             href={ACCESSIBILITY_STATEMENT_URL}
             label={t('footer.accessibilityStatement', 'Saavutettavuusseloste')}
-            openInNewTab
-            openInNewTabAriaLabel={t(
-              'footer.opensInNewTab',
-              'Avautuu uudessa välilehdessä.',
-            )}
+            target="_blank"
+            rel="noopener noreferrer"
           />
         </Footer.Base>
       </Footer>
