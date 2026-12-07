@@ -44,6 +44,7 @@ function App() {
 
   return (
     <>
+      <title>{t('pageTitle', 'Esiopetukseen ilmoittautuminen')}</title>
       <Header
         languages={languages}
         onDidChangeLanguage={(newLanguage) => changeLanguage(newLanguage)}
