@@ -19,3 +19,12 @@ write_env_config() {
 
 write_env_config > /opt/app-root/src/env-config.js
 unset -f write_env_config
+
+# Optional temporary basic auth for the whole site (except /readiness).
+# Enabled only when BASIC_AUTH_PASSWORD is set; nginx-default.conf includes
+# /tmp/basic-auth*.conf, so nothing is enforced when the file is absent.
+# Files go to /tmp, never the web root, so nginx can't serve them.
+if [ -n "${BASIC_AUTH_PASSWORD:-}" ]; then
+  printf '%s:{PLAIN}%s\n' "${BASIC_AUTH_USER:-vety}" "$BASIC_AUTH_PASSWORD" > /tmp/htpasswd
+  printf 'auth_basic "Restricted";\nauth_basic_user_file /tmp/htpasswd;\n' > /tmp/basic-auth.conf
+fi
