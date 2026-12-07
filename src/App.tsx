@@ -17,6 +17,10 @@ import {
 import { Outlet } from 'react-router';
 import { toLanguage } from './i18n/i18n';
 
+const TERMS_OF_SERVICE_URL = '/Tietoa palvelusta ja käyttöehdot.pdf';
+const DEFAULT_PRIVACY_POLICY_URL =
+  'https://stplattaprod.blob.core.windows.net/strategiatalousprod/varhaiskasvatuksen_esiopetuksen_ja_leikkipuistotoiminnan_asiakkuuden_tietosuojaseloste_0.pdf';
+
 function App() {
   const { t, i18n } = useTranslation('common');
   const language = toLanguage(i18n.resolvedLanguage);
@@ -113,7 +117,50 @@ function App() {
           <Outlet />
         </div>
       </section>
-      <Footer></Footer>
+      <Footer>
+        <Footer.Base
+          copyrightHolder={t('footer.copyrightHolder', 'Helsingin kaupunki')}
+          copyrightText={t(
+            'footer.copyrightText',
+            'Kaikki oikeudet pidätetään',
+          )}
+          backToTopLabel={t('footer.backToTop', 'Takaisin ylös')}
+          logoHref="/"
+          logo={
+            <Logo
+              src={language === 'sv' ? logoSv : logoFi}
+              alt={t('header.logoAlt', 'Helsingin kaupunki')}
+            />
+          }
+        >
+          <Footer.Link
+            href={TERMS_OF_SERVICE_URL}
+            label={t(
+              'footer.termsOfService',
+              'Tietoa palvelusta ja käyttöehdot',
+            )}
+            openInNewTab
+            openInNewTabAriaLabel={t(
+              'footer.opensInNewTab',
+              'Avautuu uudessa välilehdessä.',
+            )}
+          />
+          <Footer.Link
+            href={t('footer.privacyPolicyUrl', DEFAULT_PRIVACY_POLICY_URL)}
+            label={t('footer.privacyPolicy', 'Tietosuojaseloste')}
+            external
+            openInNewTab
+            openInNewTabAriaLabel={t(
+              'footer.opensInNewTab',
+              'Avautuu uudessa välilehdessä.',
+            )}
+            openInExternalDomainAriaLabel={t(
+              'footer.opensInExternalDomain',
+              'Siirtyy toiseen sivustoon.',
+            )}
+          />
+        </Footer.Base>
+      </Footer>
     </>
   );
 }
