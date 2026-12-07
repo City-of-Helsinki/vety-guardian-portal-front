@@ -11,6 +11,14 @@ export const isValidDate = isValid;
 
 export const dateToIso = (date: Date): string => format(date, ISO_DATE_FORMAT);
 
+export const isoToDate = (iso?: string | null): Date | undefined => {
+  if (!iso) {
+    return undefined;
+  }
+  const parsed = parseISO(iso);
+  return isValid(parsed) ? parsed : undefined;
+};
+
 export const isoToDisplay = (iso?: string | null): string => {
   if (!iso) {
     return '';
