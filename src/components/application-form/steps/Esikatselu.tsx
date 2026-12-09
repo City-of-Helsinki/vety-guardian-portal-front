@@ -195,11 +195,13 @@ export const Esikatselu = () => {
             label={t('esikatselu.huoltajanNimi')}
             value={application.h1Nimi}
           />
-          <LabelValue
-            data-testid="summary-h1-henkilotunnus"
-            label={t('esikatselu.henkilotunnus')}
-            value={application.h1Henkilotunnus}
-          />
+          {application.currentGuardian === 'h1' && (
+            <LabelValue
+              data-testid="summary-h1-henkilotunnus"
+              label={t('esikatselu.henkilotunnus')}
+              value={application.h1Henkilotunnus}
+            />
+          )}
         </LabelValueWrapper>
         <LabelValueWrapper>
           <LabelValue
@@ -236,11 +238,13 @@ export const Esikatselu = () => {
               label={t('esikatselu.huoltajanNimi')}
               value={[application.h2Nimi]}
             />
-            <LabelValue
-              data-testid="summary-h2-henkilotunnus"
-              label={t('esikatselu.henkilotunnus')}
-              value={application.h2Henkilotunnus}
-            />
+            {application.currentGuardian === 'h2' && (
+              <LabelValue
+                data-testid="summary-h2-henkilotunnus"
+                label={t('esikatselu.henkilotunnus')}
+                value={application.h2Henkilotunnus}
+              />
+            )}
           </LabelValueWrapper>
           <LabelValueWrapper>
             <LabelValue
