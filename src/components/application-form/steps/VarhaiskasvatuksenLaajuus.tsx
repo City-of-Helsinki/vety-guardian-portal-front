@@ -39,11 +39,7 @@ export const VarhaiskasvatuksenLaajuus = () => {
   return (
     <ApplicationFormStep
       data-testid="step-varhaiskasvatuksen-laajuus"
-      title={
-        isVuorohoito
-          ? t('varhaiskasvatuksenLaajuus.vuorohoitoTitle')
-          : t('varhaiskasvatuksenLaajuus.paivaAikainenTitle')
-      }
+      title={t('varhaiskasvatuksenLaajuus.title')}
     >
       <MarkdownContent data-testid="text-varhaiskasvatuksen-laajuus">
         {t('varhaiskasvatuksenLaajuus.varhaiskasvatuksenLaajuusText')}
