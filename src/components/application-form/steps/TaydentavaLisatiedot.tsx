@@ -1,5 +1,5 @@
 import { SelectionGroup, RadioButton, DateInput, Fieldset } from 'hds-react';
-import type { ChangeEvent } from 'react';
+import { useEffect, type ChangeEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { ApplicationFormStep } from '../ApplicationFormStep';
@@ -19,7 +19,7 @@ import { toLanguage } from '../../../i18n/i18n';
 import { configRetrieveOptions } from '../../../api/generated/@tanstack/react-query.gen';
 
 export const TaydentavaLisatiedot = () => {
-  const { control, watch, setValue } = useFormContext<FormValues>();
+  const { control, watch, setValue, getValues } = useFormContext<FormValues>();
   const { t, i18n } = useTranslation('lomake');
 
   const taydentavaVarhaiskasvatus = useWatch({
@@ -33,6 +33,16 @@ export const TaydentavaLisatiedot = () => {
   const aloitusMin = isoToDate(aloitusMinIso);
   const today = new Date();
   const initialMonth = aloitusMin && aloitusMin > today ? aloitusMin : today;
+
+  useEffect(() => {
+    if (
+      taydentavaVarhaiskasvatus &&
+      aloitusMinIso &&
+      !getValues('taydentavaVarhaiskasvatusAloitus')
+    ) {
+      setValue('taydentavaVarhaiskasvatusAloitus', aloitusMinIso);
+    }
+  }, [taydentavaVarhaiskasvatus, aloitusMinIso, getValues, setValue]);
 
   // The palvelunTarve options in the next step depend on hoidonTarve, so clear
   // the previous selection when hoidonTarve changes.
