@@ -14,6 +14,9 @@ FROM registry.access.redhat.com/ubi9/nginx-126
 
 COPY docker/nginx-default.conf "${NGINX_DEFAULT_CONF_PATH}/spa.conf"
 COPY --from=build --chown=1001:0 /opt/app-root/src/dist /opt/app-root/src
+# Pre-launch notice, served instead of the app when AVAILABLE_SOON is set
+# (see nginx-start/env-config.sh)
+COPY --chown=1001:0 availablesoon.html /opt/app-root/src/availablesoon.html
 
 # Runtime configuration: env-config.sh regenerates env-config.js from the
 # container's environment at startup (see src/config.ts). The script lives

@@ -63,3 +63,5 @@ extends:
       VITE_OIDC_CLIENT_ID: "vety-ui"
       VITE_OIDC_API_AUDIENCE: "vety-api"
       VITE_OIDC_PROFILE_API_AUDIENCE: "profile-api"
+      # Serve availablesoon.html until 7.1.2027 (see docker/nginx-start/env-config.sh)
+      AVAILABLE_SOON: "true"

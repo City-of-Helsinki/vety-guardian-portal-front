@@ -20,11 +20,15 @@ write_env_config() {
 write_env_config > /opt/app-root/src/env-config.js
 unset -f write_env_config
 
-# Optional temporary basic auth for the whole site (except /readiness).
-# Enabled only when BASIC_AUTH_PASSWORD is set; nginx-default.conf includes
-# /tmp/basic-auth*.conf, so nothing is enforced when the file is absent.
-# Files go to /tmp, never the web root, so nginx can't serve them.
-if [ -n "${BASIC_AUTH_PASSWORD:-}" ]; then
-  printf '%s:{PLAIN}%s\n' "${BASIC_AUTH_USER:-vety}" "$BASIC_AUTH_PASSWORD" > /tmp/htpasswd
-  printf 'auth_basic "Restricted";\nauth_basic_user_file /tmp/htpasswd;\n' > /tmp/basic-auth.conf
+# Optional pre-launch notice: while AVAILABLE_SOON is set, every request except
+# the health probes is answered with availablesoon.html until the site opens on
+# 7.1.2027 00:00 Helsinki time (2027-01-06T22:00Z). nginx checks the date on
+# every request, so the app goes live without a restart. $time_iso8601 is the
+# container's local time, which is UTC in the ubi9 image.
+if [ -n "${AVAILABLE_SOON:-}" ]; then
+  cat > /tmp/available-soon.conf <<'CONF'
+if ($time_iso8601 ~ "^(2026-|2027-01-0[1-5]T|2027-01-06T([01][0-9]|2[01]):)") {
+    rewrite ^/(?!(healthz|readiness)$) /availablesoon.html last;
+}
+CONF
 fi
