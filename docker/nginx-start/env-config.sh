@@ -25,9 +25,19 @@ unset -f write_env_config
 # 7.1.2027 00:00 Helsinki time (2027-01-06T22:00Z). nginx checks the date on
 # every request, so the app goes live without a restart. $time_iso8601 is the
 # container's local time, which is UTC in the ubi9 image.
+#
+# Exception: the app is open to everyone 16.12.2026 16:00 - 17.12.2026 09:00
+# Helsinki time (2026-12-16T14:00Z - 2026-12-17T07:00Z).
 if [ -n "${AVAILABLE_SOON:-}" ]; then
   cat > /tmp/available-soon.conf <<'CONF'
+set $available_soon "";
 if ($time_iso8601 ~ "^(2026-|2027-01-0[1-5]T|2027-01-06T([01][0-9]|2[01]):)") {
+    set $available_soon 1;
+}
+if ($time_iso8601 ~ "^(2026-12-16T(1[4-9]|2[0-3]):|2026-12-17T0[0-6]:)") {
+    set $available_soon "";
+}
+if ($available_soon) {
     rewrite ^/(?!(healthz|readiness)$) /availablesoon.html last;
 }
 CONF
