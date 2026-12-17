@@ -26,15 +26,15 @@ unset -f write_env_config
 # every request, so the app goes live without a restart. $time_iso8601 is the
 # container's local time, which is UTC in the ubi9 image.
 #
-# Exception: the app is open to everyone 16.12.2026 16:00 - 17.12.2026 09:00
-# Helsinki time (2026-12-16T14:00Z - 2026-12-17T07:00Z).
+# Exception: the app is open to everyone 17.12.2026 10:00 - 18.12.2026 09:00
+# Helsinki time (2026-12-17T08:00Z - 2026-12-18T07:00Z).
 if [ -n "${AVAILABLE_SOON:-}" ]; then
   cat > /tmp/available-soon.conf <<'CONF'
 set $available_soon "";
 if ($time_iso8601 ~ "^(2026-|2027-01-0[1-5]T|2027-01-06T([01][0-9]|2[01]):)") {
     set $available_soon 1;
 }
-if ($time_iso8601 ~ "^(2026-12-16T(1[4-9]|2[0-3]):|2026-12-17T0[0-6]:)") {
+if ($time_iso8601 ~ "^(2026-12-17T(0[89]|1[0-9]|2[0-3]):|2026-12-18T0[0-6]:)") {
     set $available_soon "";
 }
 if ($available_soon) {
