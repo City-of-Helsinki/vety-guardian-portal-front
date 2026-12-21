@@ -18,7 +18,7 @@ import {
 import { Outlet } from 'react-router';
 import { toLanguage } from './i18n/i18n';
 
-const TERMS_OF_SERVICE_URL = '/Tietoa palvelusta ja käyttöehdot.pdf';
+const DEFAULT_TERMS_OF_SERVICE_URL = '/Tietoa palvelusta ja käyttöehdot.pdf';
 const ACCESSIBILITY_STATEMENT_URL =
   '/Esiopetukseen_ilmoittautuminen_saavutettavuusseloste.pdf';
 const DEFAULT_PRIVACY_POLICY_URL =
@@ -139,7 +139,7 @@ function App() {
           }
         >
           <Footer.Link
-            href={TERMS_OF_SERVICE_URL}
+            href={t('footer.termsOfServiceUrl', DEFAULT_TERMS_OF_SERVICE_URL)}
             label={t(
               'footer.termsOfService',
               'Tietoa palvelusta ja käyttöehdot',
