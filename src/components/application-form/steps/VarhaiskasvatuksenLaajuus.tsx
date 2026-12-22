@@ -35,17 +35,22 @@ export const VarhaiskasvatuksenLaajuus = () => {
 
   const isVuorohoito = hoidonTarve === 'vuorohoito_varhaiskasvatus';
   const palvelunTarveOptions = isVuorohoito ? VUOROHOITO_OPTIONS : VAKA_OPTIONS;
+  // Resolves e.g. title_vuorohoito_varhaiskasvatus, falling back to title when the key is missing.
+  const hoidonTarveContext = { context: hoidonTarve ?? undefined };
 
   return (
     <ApplicationFormStep
       data-testid="step-varhaiskasvatuksen-laajuus"
-      title={t('varhaiskasvatuksenLaajuus.title')}
+      title={t('varhaiskasvatuksenLaajuus.title', hoidonTarveContext)}
     >
       <MarkdownContent data-testid="text-varhaiskasvatuksen-laajuus">
         {t('varhaiskasvatuksenLaajuus.varhaiskasvatuksenLaajuusText')}
       </MarkdownContent>
       <Fieldset
-        heading={t('varhaiskasvatuksenLaajuus.selectionGroupLabel')}
+        heading={t(
+          'varhaiskasvatuksenLaajuus.selectionGroupLabel',
+          hoidonTarveContext,
+        )}
         data-testid="fieldset-palvelun-tarve"
       >
         <Controller
