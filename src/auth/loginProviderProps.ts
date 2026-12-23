@@ -13,6 +13,8 @@ export const loginProviderProps: LoginProviderProps = {
     scope,
     redirect_uri: `${origin}/auth/helsinki/return`,
     post_logout_redirect_uri: `${origin}/auth/helsinki/logout`,
+    automaticSilentRenew: true,
+    silent_redirect_uri: `${origin}/silent_renew.html`,
   },
   // Exchanges the user's access token for API tokens: one for our backend and one
   // for Helsinki-profiili, which the backend uses to read the guardian's henkilötunnus.

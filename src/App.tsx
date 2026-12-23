@@ -17,6 +17,7 @@ import {
 } from 'hds-react';
 import { Outlet } from 'react-router';
 import { toLanguage } from './i18n/i18n';
+import { useRenewalRecovery } from './auth/useRenewalRecovery';
 
 const DEFAULT_TERMS_OF_SERVICE_URL = '/Tietoa palvelusta ja käyttöehdot.pdf';
 const ACCESSIBILITY_STATEMENT_URL =
@@ -31,6 +32,7 @@ function App() {
   // useOidcClientTracking re-renders the header when the login state changes (e.g. right after the login callback).
   useOidcClientTracking();
   const user = useAuthenticatedUser();
+  useRenewalRecovery();
 
   const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang);
