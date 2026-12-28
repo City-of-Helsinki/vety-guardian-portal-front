@@ -1,5 +1,5 @@
 import './instrument';
-import { StrictMode } from 'react';
+import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Sentry from '@sentry/react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router';
@@ -27,30 +27,37 @@ createRoot(document.getElementById('root')!, {
 }).render(
   // LoginProvider stays outside StrictMode: StrictMode's double render in development
   // leaves its API tokens client disconnected, so the API tokens are never fetched.
+  // Suspense stays inside LoginProvider: without it, suspending on the translations discards
+  // LoginProvider and creates another one, and each one refreshes with the same refresh token.
   <LoginProvider {...loginProviderProps}>
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <SentryRoutes>
-            <Route path="/" element={<App />}>
-              <Route index element={<Home />} />
-              <Route path="auth/helsinki/return" element={<LoginCallback />} />
-              {/* Helsinki-profiili redirects here after logout (post_logout_redirect_uri). */}
-              <Route
-                path="auth/helsinki/logout"
-                element={<Navigate to="/" replace />}
-              />
-              <Route element={<RequireGuardian />}>
-                <Route path="landing" element={<Landing />} />
+    <Suspense fallback={null}>
+      <StrictMode>
+        <QueryClientProvider client={queryClient}>
+          <BrowserRouter>
+            <SentryRoutes>
+              <Route path="/" element={<App />}>
+                <Route index element={<Home />} />
                 <Route
-                  path="application/:applicationId"
-                  element={<Application />}
+                  path="auth/helsinki/return"
+                  element={<LoginCallback />}
                 />
+                {/* Helsinki-profiili redirects here after logout (post_logout_redirect_uri). */}
+                <Route
+                  path="auth/helsinki/logout"
+                  element={<Navigate to="/" replace />}
+                />
+                <Route element={<RequireGuardian />}>
+                  <Route path="landing" element={<Landing />} />
+                  <Route
+                    path="application/:applicationId"
+                    element={<Application />}
+                  />
+                </Route>
               </Route>
-            </Route>
-          </SentryRoutes>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </StrictMode>
+            </SentryRoutes>
+          </BrowserRouter>
+        </QueryClientProvider>
+      </StrictMode>
+    </Suspense>
   </LoginProvider>,
 );
