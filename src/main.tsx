@@ -6,7 +6,7 @@ import { BrowserRouter, Navigate, Routes, Route } from 'react-router';
 import './index.css';
 import App from './App.tsx';
 import { Home, Landing, Application, LoginCallback } from './pages/index.ts';
-import './i18n/i18n';
+import { i18nReady } from './i18n/i18n';
 import './api/client.ts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { LoginProvider } from 'hds-react';
@@ -17,6 +17,11 @@ import { RequireGuardian } from './auth/RequireGuardian';
 const queryClient = new QueryClient();
 
 const SentryRoutes = Sentry.wrapReactRouterRouting(Routes);
+
+// Wait for the translations so that nothing suspends on the first render. Suspending there discards
+// the LoginCallback that has already started handling the login, and its navigate() to the landing
+// page is then ignored: the user is logged in but stays on /auth/helsinki/return.
+await i18nReady;
 
 createRoot(document.getElementById('root')!, {
   onUncaughtError: Sentry.reactErrorHandler((error, errorInfo) => {

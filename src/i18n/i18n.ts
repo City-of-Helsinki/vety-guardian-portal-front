@@ -13,7 +13,8 @@ export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 export const toLanguage = (lng?: string): Language =>
   SUPPORTED_LANGUAGES.find((supported) => supported === lng) ?? 'fi';
 
-i18n
+// Resolves when the translations have loaded, or when loading them has failed.
+export const i18nReady = i18n
   .use(Backend)
   .use(LanguageDetector)
   .use(initReactI18next)
